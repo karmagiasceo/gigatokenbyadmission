@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GigaChat Applicant Bot</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel topbar">
+      <div>
+        <p class="eyebrow">GigaChat 2 Lite</p>
+        <h1>Абитуриент-бот</h1>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" type="button" data-tab="assess">Оценка</button>
+        <button class="tab" type="button" data-tab="chat">Чат</button>
+        <button class="tab" type="button" data-tab="analytics">Токены</button>
+      </nav>
+    </section>
+
+    <section id="assessPage" class="page active">
+      <section class="panel input-panel">
+        <form id="applicantForm">
+        <fieldset class="mock-box">
+          <legend>Мок-данные</legend>
+          <label>Сценарий
+            <select id="assessScenario"></select>
+          </label>
+          <div class="row">
+            <label>Направление
+              <select id="preset"></select>
+            </label>
+            <button id="nextAssessScenario" class="secondary compact" type="button">Следующий</button>
+          </div>
+          <p id="presetNote" class="note">Выбери направление, и базовые данные по РЭУ подставятся сами.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Программа</legend>
+          <label>Вуз
+            <input name="university" placeholder="НИУ ВШЭ, МАИ, СПбГУ...">
+          </label>
+          <label>Направление
+            <input name="program" placeholder="Прикладная информатика">
+          </label>
+          <div class="row">
+            <label>Основа
+              <select name="funding">
+                <option>бюджет</option>
+                <option>платное</option>
+                <option>бюджет или платное</option>
+              </select>
+            </label>
+            <label>Форма
+              <select name="study_form">
+                <option>очная</option>
+                <option>очно-заочная</option>
+                <option>заочная</option>
+              </select>
+            </label>
+          </div>
+          <label>Категория конкурса
+            <select name="quota">
+              <option>общий конкурс</option>
+              <option>целевая квота</option>
+              <option>особая квота</option>
+              <option>отдельная квота</option>
+              <option>БВИ</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Позиция</legend>
+          <div class="row">
+            <label>Место в списке
+              <input name="rank" type="number" min="1" value="16">
+            </label>
+            <label>Всего мест
+              <input name="seats" type="number" min="1" value="30">
+            </label>
+          </div>
+          <div class="row">
+            <label>Платных мест
+              <input name="paid_seats" type="number" min="0" placeholder="120">
+            </label>
+            <label>Заявлений
+              <input name="applications" type="number" min="0" placeholder="420">
+            </label>
+          </div>
+          <div class="row">
+            <label>Зачислено/выше
+              <input name="enrolled_now" type="number" min="0" placeholder="8">
+            </label>
+            <label>Оригиналов выше
+              <input name="originals_above" type="number" min="0" placeholder="12">
+            </label>
+          </div>
+          <div class="row">
+            <label>Согласий выше
+              <input name="consents_above" type="number" min="0" placeholder="10">
+            </label>
+            <label>Отказы выше
+              <input name="withdrawals" type="number" min="0" placeholder="3">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Баллы и документы</legend>
+          <div class="row">
+            <label>Баллы абитуриента
+              <input name="applicant_score" type="number" min="0" placeholder="268">
+            </label>
+            <label>Текущий проходной
+              <input name="current_pass_score" type="number" min="0" placeholder="255">
+            </label>
+          </div>
+          <div class="row">
+            <label>Проходной прошлый год
+              <input name="last_year_pass_score" type="number" min="0" placeholder="247">
+            </label>
+            <label>Приоритет
+              <input name="priority" type="number" min="1" placeholder="2">
+            </label>
+          </div>
+          <div class="row">
+            <label>Оригинал
+              <select name="original_docs">
+                <option>подан</option>
+                <option>не подан</option>
+                <option>неизвестно</option>
+              </select>
+            </label>
+            <label>Согласие
+              <select name="consent">
+                <option>подано</option>
+                <option>не подано</option>
+                <option>неизвестно</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Сроки и запас</legend>
+          <div class="row">
+            <label>Движение списка
+              <input name="list_movement" placeholder="+4 позиции за 2 дня">
+            </label>
+            <label>Дней до дедлайна
+              <input name="days_left" type="number" min="0" placeholder="3">
+            </label>
+          </div>
+          <label>Дата дедлайна
+            <input name="deadline" type="date">
+          </label>
+          <div class="row">
+            <label>Договор на платку
+              <select name="contract_ready">
+                <option>не актуально</option>
+                <option>готов подписать</option>
+                <option>думает</option>
+                <option>не готов</option>
+              </select>
+            </label>
+            <label>Платка доступна
+              <select name="can_pay">
+                <option>не актуально</option>
+                <option>да</option>
+                <option>частично</option>
+                <option>нет</option>
+              </select>
+            </label>
+          </div>
+          <label>Запасные варианты
+            <input name="backup_options" placeholder="Есть 2 запасных вуза, один почти гарантирован">
+          </label>
+          <label>Дополнительный контекст
+            <textarea name="context" rows="4" placeholder="Например: конкурс движется медленно, часть людей выше без оригиналов..."></textarea>
+          </label>
+        </fieldset>
+
+        <div class="row">
+          <label>Температура
+            <input name="temperature" type="number" min="0" max="1" step="0.05" value="0.35">
+          </label>
+          <label>Max tokens
+            <input name="max_tokens" type="number" min="80" max="1200" value="320">
+          </label>
+        </div>
+
+        <button id="submit" type="submit">Сгенерировать</button>
+      </form>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="meter">
+          <div><span id="promptTokens">-</span><small>prompt</small></div>
+          <div><span id="completionTokens">-</span><small>answer</small></div>
+          <div><span id="totalTokens">-</span><small>total</small></div>
+        </div>
+
+        <article id="answer" class="answer">Ответ появится здесь.</article>
+        <pre id="raw" class="raw"></pre>
+      </section>
+    </section>
+
+    <section id="chatPage" class="page">
+      <section class="panel input-panel">
+        <form id="chatForm">
+          <fieldset>
+            <legend>Контекст чата</legend>
+            <div class="row">
+              <label>Мок-профиль
+                <select id="chatProfile"></select>
+              </label>
+              <button id="nextChatProfile" class="secondary compact" type="button">Следующий</button>
+            </div>
+            <div class="score-grid">
+              <label>Русский
+                <input name="exam_russian" type="number" min="0" max="100" value="86">
+              </label>
+              <label>Проф. математика
+                <input name="exam_math_profile" type="number" min="0" max="100" value="78">
+              </label>
+              <label>Информатика
+                <input name="exam_informatics" type="number" min="0" max="100" value="94">
+              </label>
+              <label>Обществознание
+                <input name="exam_social_studies" type="number" min="0" max="100" value="82">
+              </label>
+              <label>Английский
+                <input name="exam_english" type="number" min="0" max="100" value="74">
+              </label>
+            </div>
+            <label>Свободное описание экзаменов
+              <textarea name="exams" rows="3" placeholder="Например: есть олимпиада по информатике, ДВИ не сдавал"></textarea>
+            </label>
+            <div>
+              <label>Направления для сравнения</label>
+              <div id="directionCards" class="direction-list"></div>
+            </div>
+            <label>Интересы и ограничения
+              <textarea name="preferences" rows="4" placeholder="Хочет IT/аналитику, бюджет приоритетнее, платку рассматривает до 350к/год"></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Сообщение</legend>
+            <label>Мок-вопрос
+              <select id="chatQuestionPreset"></select>
+            </label>
+            <label>Вопрос боту
+              <textarea name="message" rows="5">Что ему еще стоит рассмотреть для более высоких шансов прохода?</textarea>
+            </label>
+            <div class="row">
+              <label>Температура
+                <input name="temperature" type="number" min="0" max="1" step="0.05" value="0.4">
+              </label>
+              <label>Max tokens
+                <input name="max_tokens" type="number" min="120" max="1600" value="520">
+              </label>
+            </div>
+          </fieldset>
+
+          <button id="chatSubmit" type="submit">Отправить в чат</button>
+        </form>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="meter">
+          <div><span id="chatPromptTokens">-</span><small>prompt</small></div>
+          <div><span id="chatCompletionTokens">-</span><small>answer</small></div>
+          <div><span id="chatTotalTokens">-</span><small>total</small></div>
+        </div>
+        <div id="chatHistory" class="chat-history">
+          <article class="answer">Чат учитывает данные из вкладки “Оценка”, баллы ЕГЭ и выбранные направления из мок-датасета.</article>
+        </div>
+        <button id="clearChat" class="secondary" type="button">Очистить чат</button>
+      </section>
+    </section>
+
+    <section id="analyticsPage" class="page">
+      <section class="panel analytics-panel">
+        <div class="analytics-head">
+          <div>
+            <p class="eyebrow">Token analytics</p>
+            <h2>Средний расход</h2>
+          </div>
+          <button id="clearStats" class="secondary" type="button">Очистить статистику</button>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="stat-card">
+            <span id="assessAvg">-</span>
+            <small>среднее total, оценка</small>
+          </div>
+          <div class="stat-card">
+            <span id="chatAvg">-</span>
+            <small>среднее total, чат</small>
+          </div>
+          <div class="stat-card">
+            <span id="allTotal">-</span>
+            <small>всего токенов</small>
+          </div>
+          <div class="stat-card">
+            <span id="requestCount">-</span>
+            <small>запросов</small>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Раздел</th>
+                <th>Prompt</th>
+                <th>Answer</th>
+                <th>Total</th>
+                <th>Модель</th>
+              </tr>
+            </thead>
+            <tbody id="logRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
